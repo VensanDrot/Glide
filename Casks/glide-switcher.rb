@@ -8,7 +8,7 @@ cask "glide-switcher" do
   homepage "https://github.com/VensanDrot/Glide"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Glide.app"
 

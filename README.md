@@ -16,10 +16,11 @@ Open the DMG, drag **Glide** to **Applications**, then eject the disk image. Ope
 
 ### Homebrew
 
-Use the project’s own [third-party tap](https://docs.brew.sh/Taps). Choose either this method or the DMG to avoid duplicate copies.
+Use the project’s own [third-party tap](https://docs.brew.sh/Taps). Choose either this method or the DMG to avoid duplicate copies. Review the [cask](Casks/glide-switcher.rb) before [trusting it](https://docs.brew.sh/Tap-Trust). The trust command applies only to Glide. Skip that line on older Homebrew versions without the trust command.
 
 ```sh
 brew tap vensandrot/glide https://github.com/VensanDrot/Glide.git
+brew trust --cask vensandrot/glide/glide-switcher
 brew install --cask vensandrot/glide/glide-switcher
 ```
 
