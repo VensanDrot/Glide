@@ -9,6 +9,7 @@ else
 fi
 mkdir -p "$app/Contents/"{MacOS,Resources,Helpers}
 cp Info.plist "$app/Contents/"
+cp LICENSE "$app/Contents/Resources/LICENSE"
 swift Tools/Icon.swift
 iconutil -c icns .build/Glide.iconset -o "$app/Contents/Resources/Glide.icns"
 helper="$app/Contents/Helpers/GlideShortcutGuard"

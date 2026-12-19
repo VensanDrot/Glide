@@ -1,0 +1,25 @@
+name: Publish Glide DMG
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify version and package app
+        run: |
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)
+          test "$GITHUB_REF_NAME" = "v$version"
+          ./package.sh
+      - name: Publish installer and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" .build/*.dmg .build/*.dmg.sha256 \
+            --verify-tag --title "Glide ${GITHUB_REF_NAME#v}" --notes-file RELEASE.md

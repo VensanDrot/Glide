@@ -74,3 +74,7 @@ Appearance → Animate transitions controls the AltSwitch-style spring entrance,
 ## Credits
 
 The glass background, switcher motion and shortcut handling were adapted from AltSwitch.
+
+## License
+
+Glide is available under the [MIT License](LICENSE).
