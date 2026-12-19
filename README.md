@@ -4,6 +4,25 @@ Glide is a native macOS window switcher for Apple silicon. Press **⌥ Tab** to 
 
 Built with Swift, SwiftUI, AppKit and ScreenCaptureKit. A small C helper restores system shortcuts when Glide exits. No package manager, account or online service is required.
 
+## Install
+
+**Apple silicon · macOS 14 or later**
+
+[Download Glide 1.13 for Mac](https://github.com/VensanDrot/Glide/releases/download/v1.13/Glide-1.13-arm64.dmg) · [Release notes and SHA-256 checksum](https://github.com/VensanDrot/Glide/releases/tag/v1.13)
+
+Open the DMG, drag **Glide** to **Applications**, then eject the disk image. Open Glide and press **⌥ Tab**. The stacked layers icon in the menu bar opens Settings.
+
+> The DMG and Homebrew cask contain the same ad hoc signed app. It is not notarized by Apple, so macOS may block it. You can [build from source](#build-and-run) instead. Review [access and privacy](#access-and-privacy) before granting optional permissions.
+
+### Homebrew
+
+Use the project’s own [third-party tap](https://docs.brew.sh/Taps). Choose either this method or the DMG to avoid duplicate copies.
+
+```sh
+brew tap vensandrot/glide https://github.com/VensanDrot/Glide.git
+brew install --cask vensandrot/glide/glide-switcher
+```
+
 ## Build and run
 
 Use an Apple silicon Mac running macOS 14 or later. Building requires Xcode with the macOS 26 SDK or newer for the native glass APIs. Earlier supported macOS versions use a blurred background.
@@ -33,6 +52,10 @@ Hold Option and tap Tab. Repeat to cycle, add Shift to reverse, or use arrow key
 * For still previews, choose Thumbnails, enable Load window snapshots, and allow Screen Recording. ScreenCaptureKit enumerates on-screen window metadata, which may include excluded apps. Glide uses the frontmost eligible on-screen window for each included app in app mode. Individual windows match by owning process and window ID using the private _AXUIElementGetWindow API when available. A unique process and title match is the fallback if the API is unavailable. Appearance uses illustrations by default. Preview my windows captures up to three app snapshots on demand and releases them when settings lose focus or you leave the pane. Missing or ambiguous matches use icons. Titles can change and are not unique identifiers. Leave snapshots off for sensitive work. No audio or continuous recording is requested. Privacy → Reuse window previews in memory for 30 seconds is on by default for individual windows. It keeps up to 24 thumbnails in RAM after dismissal, never on disk. On reopen, visible windows with matching process, window ID and title hash can briefly show older content while fresh captures arrive. Privacy → Preload visible previews once at launch is optional and off by default. With both permissions, thumbnail mode, individual windows, snapshots and reuse enabled, Glide can request a single batch of up to 24 eligible visible window images at launch, before any shortcut. It honors exclusions and uses the same 30-second cache. There is no periodic capture. Turn reuse off to release snapshots after dismissal and pending work completes.
 * Preferences, including exclusions, use standard UserDefaults. Login registration uses Apple's SMAppService only when toggled. To revoke access, remove Glide in System Settings → Privacy & Security. Turning a feature off does not revoke a macOS grant.
 * No third-party packages, analytics, ads, network requests or remote code loading are implemented. The only external URLs open macOS privacy settings. The build uses the hardened runtime without notarization or App Sandbox restrictions. There is no OS-enforced network block. The source and import checks do not constitute an independent security audit.
+
+## Package a DMG
+
+Run `./package.sh` to build a fresh ad hoc signed app, verify it and create the compressed DMG and checksum in `.build/`. The release workflow publishes these files when a version tag matches the version in `Info.plist`. Update the cask checksum from the published DMG after each release.
 
 ## Verify and test
 
